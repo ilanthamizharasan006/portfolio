@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>V. Ilanthamizharasan | Web Developer Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #1a1a2e;
+            background-color: #ffffff;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        header {
+            padding: 20px 0;
+            border-bottom: 1px solid #eaeaea;
+            position: sticky;
+            top: 0;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #4a4a6a;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover {
+            color: #2563eb;
+        }
+        .hero {
+            padding: 120px 0 80px;
+            text-align: center;
+            background: linear-gradient(135deg, #f5f7ff 0%, #ffffff 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(37,99,235,0.03) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .hero h1 {
+            font-size: 3.8rem;
+            font-weight: 800;
+            color: #1a1a2e;
+            margin-bottom: 16px;
+        }
+        .hero .highlight {
+            background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            position: relative;
+            display: inline-block;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto 32px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.3);
+        }
+        .btn-outline {
+            background: transparent;
+            color: #2563eb;
+            border: 2px solid #2563eb;
+            margin-left: 12px;
+        }
+        .btn-outline:hover {
+            background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+            color: white;
+            border: 2px solid transparent;
+        }
+        .btn-small {
+            padding: 8px 16px;
+            font-size: 0.85rem;
+        }
+        section {
+            padding: 80px 0;
+        }
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 48px;
+            color: #1a1a2e;
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+            border-radius: 2px;
+        }
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .about-card {
+            background: #f9fafb;
+            border-radius: 20px;
+            padding: 28px;
+            transition: all 0.3s;
+            border: 1px solid #eaeaea;
+        }
+        .about-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border-color: #2563eb;
+        }
+        .about-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        .about-icon i {
+            font-size: 1.5rem;
+            color: white;
+        }
+        .about-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            color: #1a1a2e;
+        }
+        .about-card p {
+            color: #666;
+            line-height: 1.7;
+        }
+        .full-name {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 8px;
+        }
+        .full-name span {
+            background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 20px;
+        }
+        .skill-tag {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: white;
+            transition: all 0.3s;
+        }
+        .skill-tag:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        .interests-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 20px;
+        }
+        .interest-tag {
+            background: #f0f4ff;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #2563eb;
+            transition: all 0.3s;
+        }
+        .interest-tag:hover {
+            background: #2563eb;
+            color: white;
+            transform: scale(1.05);
+        }
+        .education-card {
+            background: #f9fafb;
+            border-radius: 16px;
+            padding: 24px;
+            border-left: 4px solid #2563eb;
+            margin-bottom: 20px;
+        }
+        .education-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            color: #1a1a2e;
+        }
+        .education-card .institution {
+            color: #2563eb;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+        .education-card .year {
+            color: #888;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+        .education-card p {
+            color: #666;
+        }
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 32px;
+        }
+        .section-header h2 {
+            margin-bottom: 0;
+        }
+        .section-header h2::after {
+            display: none;
+        }
+        .add-btn {
+            background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+        .add-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(37, 99, 235, 0.3);
+        }
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 32px;
+        }
+        .project-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            position: relative;
+            border: 1px solid #eaeaea;
+        }
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+        }
+        .delete-item {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(220, 38, 38, 0.9);
+            color: white;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+            z-index: 10;
+        }
+        .delete-item:hover {
+            background: #dc2626;
+            transform: scale(1.05);
+        }
+        .project-img {
+            width: 100%;
+            height: 180px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+        .project-info {
+            padding: 24px;
+        }
+        .project-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: #1a1a2e;
+        }
+        .project-info p {
+            color: #666;
+            margin-bottom: 16px;
+            font-size: 0.95rem;
+        }
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+        .project-tech span {
+            background: #e0e7ff;
+            color: #2563eb;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+        .attachment-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #f0f4ff;
+            padding: 8px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #2563eb;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-top: 12px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            justify-content: center;
+        }
+        .attachment-link:hover {
+            background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+            color: white;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-content {
+            background: white;
+            padding: 32px;
+            border-radius: 16px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+        .modal-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 24px;
+            color: #1a1a2e;
+        }
+        .modal-content input,
+        .modal-content textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 16px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+        .modal-content textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+        .modal-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+            margin-top: 16px;
+        }
+        .close-modal {
+            background: #e5e7eb;
+            color: #333;
+        }
+        .close-modal:hover {
+            background: #d1d5db;
+            transform: none;
+        }
+        .contact-grid {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+        .contact-card {
+            text-align: center;
+            padding: 24px;
+            background: #f9fafb;
+            border-radius: 16px;
+            min-width: 180px;
+            transition: all 0.3s;
+            border: 1px solid #eaeaea;
+        }
+        .contact-card:hover {
+            transform: translateY(-5px);
+            border-color: #2563eb;
+        }
+        .contact-card i {
+            font-size: 2rem;
+            background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 12px;
+        }
+        .contact-card h3 {
+            font-size: 1rem;
+            margin-bottom: 8px;
+        }
+        .contact-card a {
+            text-decoration: none;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        .contact-card a:hover {
+            color: #2563eb;
+        }
+        .social-grid {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+        .social-card {
+            text-align: center;
+            padding: 20px;
+            background: #f9fafb;
+            border-radius: 50%;
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            border: 1px solid #eaeaea;
+            text-decoration: none;
+        }
+        .social-card:hover {
+            transform: translateY(-5px);
+            border-color: #2563eb;
+            background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+        }
+        .social-card:hover i {
+            color: white;
+        }
+        .social-card i {
+            font-size: 1.8rem;
+            background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .empty-message {
+            text-align: center;
+            color: #666;
+            grid-column: 1/-1;
+            padding: 40px;
+        }
+        .view-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        .view-content {
+            background: white;
+            border-radius: 16px;
+            max-width: 90%;
+            width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 32px;
+        }
+        .view-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #eaeaea;
+        }
+        .view-header h3 {
+            font-size: 1.3rem;
+        }
+        .close-view {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+        .close-view:hover {
+            color: #dc2626;
+        }
+        .view-body {
+            line-height: 1.6;
+        }
+        footer {
+            background: #1a1a2e;
+            text-align: center;
+            padding: 32px;
+            color: #aaa;
+        }
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .nav-links {
+                gap: 20px;
+            }
+            section {
+                padding: 50px 0;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            .section-header {
+                flex-direction: column;
+                gap: 16px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">v. ilanthamizharasan</div>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#education">Education</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="full-name">v. ilanthamizharasan</div>
+            <h1>Crafting <span class="highlight">Digital Experiences</span><br>Through Code & Creativity</h1>
+            <p>Web Developer with a passion for building elegant, responsive, and user-centered applications that solve real-world problems.</p>
+            <div>
+                <a href="#projects" class="btn">Explore My Work</a>
+                <a href="#contact" class="btn btn-outline">Let's Connect</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-grid">
+                <div class="about-card">
+                    <div class="about-icon">
+                        <i class="fas fa-user-astronaut"></i>
+                    </div>
+                    <h3>About Me</h3>
+                    <p>Hi, I'm Ilanthamizharasan V, a passionate Web Developer who loves designing and developing modern websites. I enjoy creating responsive, user-friendly web applications and continuously learning new technologies to improve my skills and deliver better digital experiences.</p>  
+                </div>
+                <div class="about-card">
+                    <div class="about-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>short Vision</h3>
+                    <P> a dedicated Web Developer passionate about building responsive, modern, and user-friendly websites with clean and efficient code.</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-icon">
+                        <i class="fas fa-hand-sparkles"></i>
+                    </div>
+                    <h3>My Philosophy</h3>
+                    <p> a Web Developer specializing in creating responsive and interactive websites. I am committed to delivering high-quality web solutions that combine functionality, performance, and great user experience.</p>
+                </div>
+            </div>
+
+            <div style="margin-top: 48px; text-align: center;">
+                <h3 style="margin-bottom: 20px; color: #1a1a2e;">💻 Technical Skills</h3>
+                <div class="skills-list">
+                    <span class="skill-tag">HTML5 & CSS3</span>
+                    <span class="skill-tag">JavaScript (ES6+)</span>
+                    <span class="skill-tag">React.js</span>
+                    <span class="skill-tag">Node.js</span>
+                    <span class="skill-tag">Python</span>
+                    <span class="skill-tag">Git & GitHub</span>
+                    <span class="skill-tag">Responsive Design</span>
+                    <span class="skill-tag">RESTful APIs</span>
+                    <span class="skill-tag">Tailwind CSS</span>
+                    <span class="skill-tag">Bootstrap</span>
+                    <span class="skill-tag">SQL Basics</span>
+                    <span class="skill-tag">Figma</span>
+                </div>
+            </div>
+
+            <div style="margin-top: 48px; text-align: center;">
+                <h3 style="margin-bottom: 20px; color: #1a1a2e;">🎯 Interests & Passions</h3>
+                <div class="interests-list">
+                    <span class="interest-tag">Web Development</span>
+                    <span class="interest-tag">UI/UX Design</span>
+                    <span class="interest-tag">Open Source Contribution</span>
+                    <span class="interest-tag">Competitive Programming</span>
+                    <span class="interest-tag">Tech Blogging</span>
+                    <span class="interest-tag">AI & Machine Learning</span>
+                    <span class="interest-tag">Cloud Computing</span>
+                    <span class="interest-tag">DevOps Basics</span>
+                </div>
+            </div>
+
+            <div style="margin-top: 48px; text-align: center; background: linear-gradient(135deg, #f5f7ff 0%, #ffffff 100%); padding: 40px; border-radius: 24px;">
+                <i class="fas fa-quote-left" style="font-size: 2rem; color: #2563eb; opacity: 0.5; margin-bottom: 20px; display: block;"></i>
+                <p style="font-size: 1.1rem; color: #444; max-width: 700px; margin: 0 auto; line-height: 1.8;">"The beautiful thing about learning is that no one can take it away from you. Every day I wake up excited to solve new problems, write cleaner code, and build products that make someone's life a little easier. That's what drives me. That's why I code."</p>
+                <p style="margin-top: 20px; font-weight: 600; color: #2563eb;">— V. Ilanthamizharasan</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="education" style="background: #f9fafb;">
+        <div class="container">
+            <h2 class="section-title">Educational Background</h2>
+            <div style="max-width: 700px; margin: 0 auto;">
+                <div class="education-card">
+                    <h3>Bachelor of Computer Applications (BCA)</h3>
+                    <div class="institution">Jaya College of Arts and Sciences</div>
+                    <div class="year">2024 - 2027</div>
+                    <p>Currently pursuing 3rd year BCA degree in Computer Applications. Building strong foundations in programming, web technologies, and software development.</p>
+                </div>
+                <div class="education-card">
+                    <h3>Higher Secondary Education</h3>
+                    <div class="institution">Dasar's Higher Secondary School</div>
+                    <div class="year">2022 - 2024</div>
+                    <p>Completed Higher Secondary Education with Computer Applications as major subject. Developed foundational programming skills and logical thinking abilities that sparked my interest in technology.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" style="margin-bottom: 0;">Projects & Achievements</h2>
+                <button class="add-btn" id="openProjectModalBtn">
+                    <i class="fas fa-plus"></i> Add Project
+                </button>
+            </div>
+            <div class="projects-grid" id="projects-grid"></div>
+        </div>
+    </section>
+
+    <section id="contact" style="background: #f9fafb;">
+        <div class="container">
+            <h2 class="section-title">Contact Information</h2>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <i class="fas fa-envelope"></i>
+                    <h3>Email</h3>
+                    <a href="mailto:ilanthamizharasanv@gmail.com">ilanthamizharasanv@gmail.com</a>
+                </div>
+                <div class="contact-card">
+                    <i class="fas fa-phone-alt"></i>
+                    <h3>Phone</h3>
+                    <a href="tel:+919003953301">+91 90039 53301</a>
+                </div>
+                <div class="contact-card">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>Location</h3>
+                    <a href="#">Chennai, Tamil Nadu, India</a>
+                </div>
+            </div>
+
+            <h3 style="text-align: center; margin: 48px 0 24px;">Connect With Me</h3>
+            <div class="social-grid">
+                <a href="https://github.com/ilanthamizharasan006" class="social-card" target="_blank">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/tamil-tamil-68600b414/" class="social-card" target="_blank">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+                <a href="https://www.instagram.com/tamizha__16?igsh=ejZzcWlleW51c2Ni&utm_source=ig_contact_invite" class="social-card" target="_blank">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://www.facebook.com/share/17z82yS1h7/" class="social-card" target="_blank">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 V. Ilanthamizharasan | Designed & Developed with Passion</p>
+            <p style="margin-top: 10px; font-size: 0.8rem;">"Code is poetry. Design is art. Together, they create magic."</p>
+        </div>
+    </footer>
+
+    <div id="projectModal" class="modal">
+        <div class="modal-content">
+            <h3>Add New Project</h3>
+            <input type="text" id="projectTitle" placeholder="Project Title">
+            <textarea id="projectDesc" placeholder="Project Description"></textarea>
+            <input type="text" id="projectTech" placeholder="Technologies (comma separated)">
+            <input type="url" id="projectLink" placeholder="Project Link (GitHub or Live Demo)">
+            <div class="modal-buttons">
+                <button class="btn close-modal" id="closeProjectModalBtn">Cancel</button>
+                <button class="btn" id="saveProjectBtn">Save Project</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="viewModal" class="view-modal">
+        <div class="view-content">
+            <div class="view-header">
+                <h3 id="viewTitle">Project Details</h3>
+                <button class="close-view" id="closeViewBtn">&times;</button>
+            </div>
+            <div class="view-body" id="viewBody"></div>
+        </div>
+    </div>
+
+    <script>
+        // All references to "boobalan" replaced with "ilanthamizharasan_projects"
+        let projects = [];
+        let nextProjectId = 1;
+
+        function openViewModal(title, content) {
+            document.getElementById('viewTitle').innerHTML = title;
+            document.getElementById('viewBody').innerHTML = content;
+            document.getElementById('viewModal').style.display = 'flex';
+        }
+
+        function viewProjectDetails(project) {
+            const content = `
+                <div style="margin-bottom: 20px;">
+                    <h4 style="color:#2563eb; margin-bottom:10px;">📝 Description</h4>
+                    <p>${escapeHtml(project.description)}</p>
+                </div>
+                <div style="margin-bottom: 20px;">
+                    <h4 style="color:#2563eb; margin-bottom:10px;">🛠️ Technologies Used</h4>
+                    <div class="project-tech">
+                        ${project.tech.map(tech => `<span>${escapeHtml(tech)}</span>`).join('')}
+                    </div>
+                </div>
+                ${project.link ? `
+                    <div style="margin-top: 20px; text-align: center;">
+                        <a href="${project.link}" class="btn" target="_blank" style="display: inline-flex; align-items: center; gap: 8px;">
+                            <i class="fas fa-external-link-alt"></i> View Project
+                        </a>
+                    </div>
+                ` : '<p style="text-align:center; color:#888;">🔗 No external link provided</p>'}
+            `;
+            openViewModal(project.title, content);
+        }
+
+        function loadProjects() {
+            const grid = document.getElementById('projects-grid');
+            if (!grid) return;
+
+            if (projects.length === 0) {
+                grid.innerHTML = '<div class="empty-message">✨ No projects yet. Click "Add Project" to showcase your work!</div>';
+                return;
+            }
+
+            grid.innerHTML = projects.map(project => `
+                <div class="project-card" data-id="${project.id}">
+                    <button class="delete-item" onclick="deleteProject(${project.id})">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                    <div class="project-img">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <div class="project-info">
+                        <h3>${escapeHtml(project.title)}</h3>
+                        <p>${escapeHtml(project.description.substring(0, 100))}${project.description.length > 100 ? '...' : ''}</p>
+                        <div class="project-tech">
+                            ${project.tech.slice(0, 3).map(tech => `<span>${escapeHtml(tech)}</span>`).join('')}
+                            ${project.tech.length > 3 ? `<span>+${project.tech.length - 3}</span>` : ''}
+                        </div>
+                        <div style="margin-top: 12px;">
+                            <button class="attachment-link" onclick="window.viewProjectDetails(${JSON.stringify(project).replace(/"/g, '&quot;')})">👁️ View Details</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str.replace(/[&<>]/g, function(m) {
+                if (m === '&') return '&amp;';
+                if (m === '<') return '&lt;';
+                if (m === '>') return '&gt;';
+                return m;
+            });
+        }
+
+        function deleteProject(id) {
+            if (confirm('Are you sure you want to delete this project?')) {
+                projects = projects.filter(p => p.id !== id);
+                loadProjects();
+                saveToLocal();
+            }
+        }
+
+        function saveToLocal() {
+            localStorage.setItem('ilanthamizharasan_projects', JSON.stringify(projects));
+            localStorage.setItem('ilanthamizharasan_nextProjectId', nextProjectId);
+        }
+
+        function loadFromLocal() {
+            const savedProjects = localStorage.getItem('ilanthamizharasan_projects');
+            const savedNextProject = localStorage.getItem('ilanthamizharasan_nextProjectId');
+
+            if (savedProjects) {
+                projects = JSON.parse(savedProjects);
+                if (savedNextProject) {
+                    nextProjectId = parseInt(savedNextProject);
+                } else if (projects.length > 0) {
+                    const maxId = Math.max(...projects.map(p => p.id), 0);
+                    nextProjectId = maxId + 1;
+                }
+            } else {
+                // Add some demo projects to showcase the portfolio - reflecting V. Ilanthamizharasan's work
+                projects = [
+                    {
+                        id: nextProjectId++,
+                        title: "Portfolio 3.0 - Interactive Experience",
+                        description: "A modern, fully responsive developer portfolio with dark mode, smooth animations, and dynamic project showcase built with vanilla JavaScript and CSS Grid.",
+                        tech: ["HTML5", "CSS3", "JavaScript", "LocalStorage"],
+                        link: "#"
+                    },
+                    {
+                        id: nextProjectId++,
+                        title: "TaskFlow Manager",
+                        description: "Productivity web app that helps teams track tasks, set deadlines, and collaborate in real-time. Includes drag-and-drop boards and local persistence.",
+                        tech: ["React", "Tailwind CSS", "IndexedDB", "React DnD"],
+                        link: "#"
+                    },
+                    {
+                        id: nextProjectId++,
+                        title: "WeatherWise Dashboard",
+                        description: "Weather forecasting app using OpenWeatherMap API. Displays real-time weather data, 5-day forecast, and interactive charts with geolocation support.",
+                        tech: ["JavaScript", "Fetch API", "Chart.js", "CSS Flexbox"],
+                        link: "#"
+                    }
+                ];
+                saveToLocal();
+            }
+        }
+
+        const projectModal = document.getElementById('projectModal');
+        const viewModal = document.getElementById('viewModal');
+        const openProjectBtn = document.getElementById('openProjectModalBtn');
+        const closeProjectBtn = document.getElementById('closeProjectModalBtn');
+        const closeViewBtn = document.getElementById('closeViewBtn');
+        const saveProjectBtn = document.getElementById('saveProjectBtn');
+
+        openProjectBtn.onclick = function() {
+            document.getElementById('projectTitle').value = '';
+            document.getElementById('projectDesc').value = '';
+            document.getElementById('projectTech').value = '';
+            document.getElementById('projectLink').value = '';
+            projectModal.style.display = 'flex';
+        }
+
+        function closeModals() {
+            projectModal.style.display = 'none';
+            viewModal.style.display = 'none';
+        }
+
+        closeProjectBtn.onclick = closeModals;
+        closeViewBtn.onclick = closeModals;
+
+        window.onclick = function(e) {
+            if (e.target === projectModal) projectModal.style.display = 'none';
+            if (e.target === viewModal) viewModal.style.display = 'none';
+        }
+
+        saveProjectBtn.onclick = function() {
+            const title = document.getElementById('projectTitle').value.trim();
+            const desc = document.getElementById('projectDesc').value.trim();
+            const techStr = document.getElementById('projectTech').value.trim();
+            const link = document.getElementById('projectLink').value.trim();
+
+            if (!title) {
+                alert('Please enter a project title');
+                return;
+            }
+
+            const techArray = techStr ? techStr.split(',').map(t => t.trim()).filter(t => t) : ['HTML', 'CSS', 'JS'];
+
+            const newProject = {
+                id: nextProjectId++,
+                title: title,
+                description: desc || 'No description provided.',
+                tech: techArray,
+                link: link || null
+            };
+
+            projects.push(newProject);
+            loadProjects();
+            saveToLocal();
+            projectModal.style.display = 'none';
+        }
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Expose functions globally
+        window.viewProjectDetails = viewProjectDetails;
+        window.deleteProject = deleteProject;
+
+        loadFromLocal();
+        loadProjects();
+    </script>
+</body>
+</html>
